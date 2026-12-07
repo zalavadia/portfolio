@@ -268,6 +268,15 @@
     });
   }
 
+  // Hero shots drift gently with the cursor
+  const heroVis = $(".hero-visual");
+  if (heroVis && finePointer) {
+    addEventListener("pointermove", (e) => {
+      heroVis.style.setProperty("--px", ((e.clientX / innerWidth) - 0.5).toFixed(3));
+      heroVis.style.setProperty("--py", ((e.clientY / innerHeight) - 0.5).toFixed(3));
+    }, { passive: true });
+  }
+
   // Section headings fade in word by word
   const heads = $$(".section-head h2, .big");
   heads.forEach((h) => {
