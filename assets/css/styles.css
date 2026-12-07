@@ -141,7 +141,7 @@ html:not(.js) .hero-in { opacity: 1; transform: none; }
   padding: 0 clamp(20px, 4vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
-.logo { font-size: 1.35rem; font-weight: 700; }
+.logo { font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
 .logo span { color: var(--brand); }
 
 .nav-links { display: flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 60%, transparent); }
