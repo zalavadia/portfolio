@@ -4,7 +4,7 @@ Static portfolio site in plain HTML, CSS and JavaScript. No build step, no depen
 
 ## Features
 
-- Light and dark themes: follows the system setting until the visitor picks one, remembers the choice, no flash on load, circular reveal when switching (View Transitions API)
+- "Aurora" design: deep dark background with violet/cyan glow, frosted-glass cards with gradient edges, gradient headline text, Geist and Geist Mono type
 - Intro loader shown once per browser session, tied to real page load, with a 5-second failsafe
 - Hero entrance animation, typewriter word rotator, count-up stats, tech marquee
 - Scroll progress bar, nav that hides on scroll down, active-section highlighting
@@ -19,7 +19,7 @@ Static portfolio site in plain HTML, CSS and JavaScript. No build step, no depen
 ```
 index.html            Page content
 404.html              Not-found page
-assets/css/styles.css Design tokens, themes, layout, motion
+assets/css/styles.css Design tokens, layout, motion, Aurora finish
 assets/js/main.js     Loader, theme, nav, animations, interactions
 assets/img/           Screenshots (WebP), favicon, og.png
 Jay-Zalavadia-Resume.pdf
@@ -39,6 +39,6 @@ Vercel project with the **Other** preset and no build command. Every push to `ma
 ## Update
 
 - Content: `index.html`
-- Colours and themes: the `[data-theme="dark"]` and `[data-theme="light"]` blocks at the top of `styles.css`
+- Colours and fonts: the `:root` block at the top of `styles.css`; Aurora-specific styling is in the "Aurora finish" section
 - Resume: replace `Jay-Zalavadia-Resume.pdf`
 - Project screenshots: 1200×633 WebP in `assets/img/` (plus a 600px `-sm` version)

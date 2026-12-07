@@ -56,47 +56,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     Theme — saved choice wins, otherwise follow the system
-     --------------------------------------------------------------------- */
-  const toggle = $("#themeToggle");
-  const themeMeta = $('meta[name="theme-color"]');
-  const syncThemeUi = () => {
-    const isDark = root.dataset.theme === "dark";
-    toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-    themeMeta.setAttribute("content", isDark ? "#0b0d12" : "#f5f4ef");
-  };
-  const setTheme = (theme, save) => {
-    root.dataset.theme = theme;
-    if (save) try { localStorage.setItem("theme", theme); } catch (e) {}
-    syncThemeUi();
-  };
-  syncThemeUi();
-
-  toggle.addEventListener("click", (e) => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    if (!document.startViewTransition || reduceMotion) return setTheme(next, true);
-
-    // Circular reveal from the toggle button
-    const r = toggle.getBoundingClientRect();
-    const x = r.left + r.width / 2;
-    const y = r.top + r.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const vt = document.startViewTransition(() => setTheme(next, true));
-    vt.ready.then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" }
-      );
-    });
-  });
-
-  matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (err) {}
-    if (!saved) setTheme(e.matches ? "light" : "dark", false);
-  });
-
-  /* ---------------------------------------------------------------------
      Nav — scrolled state, hide on scroll down, progress bar
      --------------------------------------------------------------------- */
   const nav = $("#nav");

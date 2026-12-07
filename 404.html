@@ -1,32 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — Jay Zalavadia</title>
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#05060d" />
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-  <script>
-    try {
-      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-      document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <style>
-    .nf { min-height: 100svh; display: grid; place-items: center; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
-    .nf h1 { font-size: clamp(6rem, 22vw, 12rem); font-weight: 700; line-height: 1; background: linear-gradient(180deg, var(--text), var(--muted)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nf { min-height: 100svh; display: grid; place-items: center; text-align: center; position: relative; overflow: hidden; isolation: isolate; padding: 24px; }
+    .nf h1 { font-size: clamp(6rem, 22vw, 12rem); font-weight: 700; line-height: 1; letter-spacing: -.06em; }
     .nf p { color: var(--muted); margin: 14px 0 30px; font-size: 1.1rem; }
   </style>
 </head>
 <body>
   <main class="nf">
-    <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid"></div></div>
+    <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb-3"></div><div class="grid"></div></div>
     <div>
-      <h1>404</h1>
+      <h1 class="gradient-text">404</h1>
       <p>This page doesn't exist — but the rest of the site does.</p>
       <a href="/" class="btn">Back to home <span class="arrow" aria-hidden="true">→</span></a>
     </div>
