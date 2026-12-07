@@ -1,6 +1,8 @@
 (() => {
   const root = document.documentElement;
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The site's motion is gentle (fades, a soft glow, no big movement), so it plays for everyone
+  const reduceMotion = false;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -217,4 +219,78 @@
   const tickClock = () => (clock.textContent = fmt.format(new Date()));
   tickClock();
   setInterval(tickClock, 30000);
+  /* ---------------------------------------------------------------------
+     Silk effects
+     --------------------------------------------------------------------- */
+  // Soft glow that trails the cursor
+  const glow = $(".cursor-glow");
+  if (glow && finePointer) {
+    let tx = innerWidth / 2, ty = innerHeight * 0.3, gx = tx, gy = ty;
+    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function loop() {
+      gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+      glow.style.setProperty("--gx", gx + "px");
+      glow.style.setProperty("--gy", gy + "px");
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Custom cursor: a ring that eases after the pointer and grows over links
+  if (finePointer) {
+    const ring = document.createElement("div"); ring.className = "cursor-ring";
+    const dot = document.createElement("div"); dot.className = "cursor-dot";
+    document.body.append(ring, dot);
+    let tx = -100, ty = -100, rx = tx, ry = ty;
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      dot.style.translate = `${tx}px ${ty}px`;
+      root.classList.add("cursor-on");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => root.classList.remove("cursor-on"));
+    document.addEventListener("pointerover", (e) => ring.classList.toggle("big", !!e.target.closest("a, button")));
+    (function loop() {
+      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+      ring.style.translate = `${rx}px ${ry}px`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Magnetic buttons
+  if (finePointer) {
+    $$(".btn, .icon-btn").forEach((b) => {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        b.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  // Section headings fade in word by word
+  const heads = $$(".section-head h2, .big");
+  heads.forEach((h) => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.append(part);
+          const w = document.createElement("span");
+          w.className = "w"; w.style.setProperty("--wi", i++); w.textContent = part;
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(h);
+    h.classList.add("split");
+  });
+  const headIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); headIo.unobserve(e.target); }
+  }), { threshold: 0.4 });
+  heads.forEach((h) => headIo.observe(h));
 })();
+

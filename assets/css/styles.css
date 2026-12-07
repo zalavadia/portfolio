@@ -15,29 +15,24 @@
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
-  /* Aurora palette */
-  --bg: #05060d;
-  --bg-2: #080a14;
-  --surface: rgba(255, 255, 255, .035);
-  --surface-2: rgba(255, 255, 255, .06);
-  --line: rgba(255, 255, 255, .09);
-  --line-strong: rgba(255, 255, 255, .18);
-  --text: #f2f3fa;
-  --text-2: #c3c6da;
-  --muted: #8d91ab;
-  --brand: #a78bfa;
-  --brand-2: #67e8f9;
-  --brand-3: #f9a8d4;
-  --brand-ink: #05060d;
-  --brand-soft: rgba(167, 139, 250, .14);
-  --gradient: linear-gradient(90deg, #c4b5fd, #67e8f9 50%, #f9a8d4);
-  --gradient-btn: linear-gradient(90deg, #a78bfa, #67e8f9);
-  --edge: linear-gradient(160deg, rgba(167, 139, 250, .5), rgba(255, 255, 255, .06) 40%, rgba(103, 232, 249, .35));
-  --orb-1: rgba(124, 58, 237, .45);
-  --orb-2: rgba(6, 182, 212, .32);
-  --grid-line: rgba(255, 255, 255, .03);
-  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
-  --nav-bg: rgba(5, 6, 13, .62);
+  /* Silk palette: warm charcoal with a champagne accent */
+  --bg: #0d0c0b;
+  --bg-2: #11100e;
+  --surface: #151311;
+  --surface-2: #1c1916;
+  --line: #27231f;
+  --line-strong: #3a342e;
+  --text: #f2ece3;
+  --text-2: #cfc6ba;
+  --muted: #9a9086;
+  --brand: #e7c999;
+  --brand-ink: #15120e;
+  --brand-soft: rgba(231, 201, 153, .1);
+  --orb-1: rgba(231, 201, 153, .10);
+  --orb-2: rgba(160, 120, 90, .08);
+  --grid-line: rgba(255, 255, 255, .025);
+  --shadow: 0 30px 60px -35px rgba(0, 0, 0, .8);
+  --nav-bg: rgba(13, 12, 11, .72);
 }
 
 /* ==========================================================================
@@ -426,7 +421,7 @@ html:not(.js) .shot img { opacity: 1; }
 .contact { padding-bottom: clamp(80px, 10vw, 120px); }
 .contact-card { padding: clamp(32px, 6vw, 64px); background: radial-gradient(600px 300px at 100% 0%, var(--brand-soft), transparent 70%), var(--surface); }
 .big { font-size: clamp(2.1rem, 5.4vw, 4rem); max-width: 860px; margin-bottom: 36px; }
-.big span { color: var(--brand); }
+.big .hl { color: var(--brand); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .88rem; }
@@ -446,75 +441,49 @@ html:not(.js) .shot img { opacity: 1; }
 
 
 /* ==========================================================================
-   Aurora finish
+   Silk finish
    ========================================================================== */
-/* Ambient glow behind every section, not just the hero */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(900px 600px at 85% 8%, rgba(124, 58, 237, .13), transparent 70%),
-    radial-gradient(800px 600px at 5% 85%, rgba(6, 182, 212, .08), transparent 70%);
-}
-.orb { filter: blur(100px); }
-.orb-1 { width: 760px; height: 760px; right: -220px; top: -260px; }
-.orb-2 { width: 620px; height: 620px; }
-.orb-3 { position: absolute; border-radius: 50%; width: 380px; height: 380px; right: 22%; bottom: -120px; background: rgba(249, 168, 212, .16); filter: blur(100px); animation: drift 26s ease-in-out infinite alternate; }
-
-/* Headlines */
-.hero-title { letter-spacing: -.045em; font-weight: 600; }
+.hero-title { font-weight: 500; letter-spacing: -.05em; }
 .section-head h2, .big { letter-spacing: -.04em; }
-.gradient-text, #rotator, .big span {
-  background: var(--gradient); background-size: 200% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: sheen 8s ease-in-out infinite alternate;
-}
-.caret { background: var(--brand-2); }
-@keyframes sheen { to { background-position: 100% 0; } }
-
-/* Mono details */
+.hero-title .accent, .big .hl { color: var(--brand); }
 .kicker, .tag, .tech, .date, .stack li, .chrome em, .badge, .loader-count { font-family: var(--font-mono); letter-spacing: 0; }
-.kicker { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
-.sub-head .kicker { background: none; color: var(--muted); }
-.logo span { color: var(--brand-2); }
+.sub-head .kicker { color: var(--muted); }
+.project:hover, .product:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
 
-/* Buttons */
-.btn:not(.btn-ghost) { background: var(--gradient-btn); border: 0; color: var(--brand-ink); padding: 14px 23px; }
-.btn-small:not(.btn-ghost) { padding: 11px 19px; }
-.btn:not(.btn-ghost):hover { box-shadow: 0 12px 36px -10px rgba(139, 92, 246, .7); }
-.btn-ghost { background: rgba(255, 255, 255, .03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* Film grain over the whole page */
+.grain {
+  position: fixed; inset: -50%; z-index: 140; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: .07; mix-blend-mode: overlay;
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%, 100% { transform: translate(0, 0) } 20% { transform: translate(-3%, 2%) } 40% { transform: translate(2%, -3%) } 60% { transform: translate(-2%, -1%) } 80% { transform: translate(3%, 3%) } }
 
-/* Glass cards with gradient edges */
-.project, .product, .skill-card, .contact-card, .nav-links, .badge {
-  /* Glass sheen over a near-solid base, so only the 1px gradient edge shows */
-  background:
-    linear-gradient(rgba(255, 255, 255, .045), rgba(255, 255, 255, .012)) padding-box,
-    linear-gradient(rgba(10, 11, 22, .9), rgba(10, 11, 22, .9)) padding-box,
-    var(--edge) border-box;
-  border: 1px solid transparent;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+/* Soft glow that follows the cursor */
+.cursor-glow {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 30%), rgba(231, 201, 153, .085), transparent 65%);
 }
-.nav.scrolled .nav-links { backdrop-filter: none; -webkit-backdrop-filter: none; }
-.project:hover, .product:hover { border-color: transparent; box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
-.contact-card {
-  background:
-    radial-gradient(600px 320px at 100% 0%, rgba(124, 58, 237, .32), transparent 70%) padding-box,
-    radial-gradient(500px 300px at 0% 100%, rgba(6, 182, 212, .18), transparent 70%) padding-box,
-    linear-gradient(rgba(10, 11, 22, .92), rgba(10, 11, 22, .92)) padding-box,
-    var(--edge) border-box;
+
+/* Custom cursor: ring + dot (fine pointers only, added by JS) */
+.cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .3s; }
+.cursor-on .cursor-ring, .cursor-on .cursor-dot { opacity: 1; }
+.cursor-ring {
+  z-index: 160; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1px solid rgba(231, 201, 153, .7);
+  transition: opacity .3s, width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out), background-color .3s;
 }
-.chrome { background: rgba(255, 255, 255, .04); }
-.chrome em { background: rgba(0, 0, 0, .35); }
-.skill-icon { background: var(--brand-soft); color: var(--brand-2); }
-.job::before { border-color: var(--brand-2); box-shadow: 0 0 0 5px rgba(103, 232, 249, .12), 0 0 18px rgba(103, 232, 249, .5); }
-.timeline::before { background: linear-gradient(var(--brand), var(--brand-2) 60%, transparent); opacity: .5; }
-.job ul li::before { background: var(--brand-2); }
-.stats strong { background: linear-gradient(180deg, #fff, #9aa0bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.marquee { background: rgba(255, 255, 255, .015); }
-.marquee li::after { color: var(--brand-2); }
-.progress { background: var(--gradient-btn); }
-.loader-ring { stroke: url(#loaderGrad); }
-::selection { background: var(--brand); color: var(--brand-ink); }
+.cursor-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(231, 201, 153, .1); }
+.cursor-dot { z-index: 161; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--brand); }
+
+/* Section headings fade in word by word */
+.split .w { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(8px);
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out), filter .8s var(--ease-out);
+  transition-delay: calc(var(--wi) * 55ms); }
+.split.in .w { opacity: 1; transform: none; filter: blur(0); }
+
+/* Magnetic buttons move with JS; keep it smooth */
+.btn, .icon-btn { will-change: transform; }
 
 /* ==========================================================================
    Responsive
@@ -540,13 +509,10 @@ body::before {
 }
 
 /* ==========================================================================
-   Reduced motion
+   Reduced motion: motion here is gentle, so it stays on; only smooth
+   scrolling and the moving grain are turned off
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .hero-in, .js .reveal { opacity: 1 !important; transform: none !important; }
-  /* Keep the tech strip rolling, just slower; hover pauses it */
-  .marquee-track { animation: scroll-x 60s linear infinite !important; }
-  .caret { display: none; }
+  .grain { animation: none; }
 }
