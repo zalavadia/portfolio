@@ -88,29 +88,35 @@
         <div class="grid"></div>
       </div>
 
-      <div class="wrap hero-ed">
-        <div class="hero-top hero-in" style="--d:0">
-          <p class="badge"><span class="dot"></span> Open to front-end roles &amp; freelance work</p>
-          <p class="hero-note">Figma to fast, accessible<br />React &amp; Next.js builds.</p>
-        </div>
-        <h1 class="hero-title display" aria-label="Front-end engineer">
-          <span class="line"><span class="hero-in" style="--d:1">Front-end</span></span>
-          <span class="line line-2"><span class="hero-in" style="--d:2">Engineer<span class="accent">.</span></span></span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+        <p class="badge hero-in" style="--d:0"><span class="dot"></span> Open to front-end roles &amp; freelance work</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="hero-in" style="--d:1">I build fast, polished</span></span>
+          <span class="line"><span class="hero-in" style="--d:2">web interfaces with</span></span>
+          <span class="line"><span class="hero-in accent" style="--d:3"><span id="rotator">React</span><span class="caret" aria-hidden="true"></span></span></span>
         </h1>
-        <div class="hero-bottom">
-          <div class="hero-in" style="--d:3">
-            <p class="hero-name">Jay Zalavadia — building with <span class="accent"><span id="rotator">React</span><span class="caret" aria-hidden="true"></span></span></p>
-            <p class="lead">4+ years turning Figma designs into responsive, maintainable products — from data-heavy dashboards to websites for jewellery, travel, tiles and advertising brands.</p>
-            <div class="cta">
-              <a href="#work" class="btn">See my work <span class="arrow" aria-hidden="true">→</span></a>
-              <a href="#contact" class="btn btn-ghost">Get in touch</a>
-            </div>
-          </div>
-          <ul class="stats hero-in" style="--d:4">
-            <li><strong><span data-count="4">4</span>+</strong><span>years building UI</span></li>
-            <li><strong><span data-count="6">6</span></strong><span>live products shipped</span></li>
-            <li><strong><span data-count="1">1</span></strong><span>open-source project</span></li>
-          </ul>
+        <p class="lead hero-in" style="--d:4">
+          Front-end engineer in Mumbai with 4+ years turning Figma designs into responsive, maintainable products — from data-heavy dashboards to websites for jewellery, travel, tiles and advertising brands.
+        </p>
+        <div class="cta hero-in" style="--d:5">
+          <a href="#work" class="btn">See my work <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+
+        <ul class="stats hero-in" style="--d:6">
+          <li><strong><span data-count="4">4</span>+</strong><span>years building UI</span></li>
+          <li><strong><span data-count="6">6</span></strong><span>live products shipped</span></li>
+          <li><strong><span data-count="1">1</span></strong><span>open-source project</span></li>
+        </ul>
+        </div>
+
+        <div class="hero-visual hero-in" style="--d:4" aria-hidden="true">
+          <div class="stack-shot s1"><span class="chrome"><i></i><i></i><i></i></span><img src="/assets/img/gangavati-sm.webp" width="600" height="317" alt="" /></div>
+          <div class="stack-shot s2"><span class="chrome"><i></i><i></i><i></i></span><img src="/assets/img/travelrayz-sm.webp" width="600" height="317" alt="" /></div>
+          <div class="stack-shot s3"><span class="chrome"><i></i><i></i><i></i></span><img src="/assets/img/avd-sm.webp" width="600" height="317" alt="" /></div>
+          <div class="float-chip c1"><span class="dot"></span> 6 sites live</div>
+          <div class="float-chip c2">React · Next.js</div>
         </div>
       </div>
       <a href="#about" class="scroll-hint" aria-label="Scroll to about"><span></span></a>
@@ -133,8 +139,8 @@
     <section class="section" id="about">
       <div class="wrap about">
         <header class="section-head reveal">
-          <p class="kicker">( 01 / About )</p>
-          <h2>I care about the last 10% — <span class="hl">the details people feel but don't notice.</span></h2>
+          <p class="kicker">01 — About</p>
+          <h2>I care about the last 10% — <span class="hl">the details people feel</span> but don't notice.</h2>
         </header>
         <div class="about-body">
           <div class="about-text reveal">
@@ -160,64 +166,67 @@
     <section class="section" id="work">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">( 02 / Selected work )</p>
+          <p class="kicker">02 — Selected work</p>
           <h2>Client websites, <span class="hl">live and in use.</span></h2>
         </header>
 
-        <ol class="work-list">
-          <li class="work-row reveal">
-            <a href="https://avdglitterjewels.com/" target="_blank" rel="noopener" data-preview="/assets/img/avd-sm.webp" data-host="avdglitterjewels.com">
-              <span class="w-idx">01</span>
-              <span class="w-name">AVD Glitter Jewels</span>
-              <span class="w-info">
-                <span class="w-meta">B2B · Jewellery · Next.js</span>
-                <span class="w-desc">Corporate website for a Mumbai diamond jewellery manufacturer serving retailers in India, Dubai and the USA — collections, design &amp; CAD, leadership, and a business enquiry flow.</span>
-                <span class="w-stack"><em>Next.js</em><em>React</em><em>Swiper</em><em>Vercel</em></span>
-              </span>
-              <span class="w-arrow" aria-hidden="true">↗</span>
-              <img class="w-thumb" src="/assets/img/avd-sm.webp" width="600" height="317" alt="AVD Glitter Jewels website" loading="lazy" decoding="async" />
+        <div class="projects">
+          <article class="project featured reveal" style="--accent:#d9b56c">
+            <a class="shot" href="https://avdglitterjewels.com/" target="_blank" rel="noopener" style="--ph:#757278" aria-label="Open the AVD Glitter Jewels website">
+              <span class="chrome"><i></i><i></i><i></i><em>avdglitterjewels.com</em></span>
+              <img src="/assets/img/avd.webp" srcset="/assets/img/avd-sm.webp 600w, /assets/img/avd.webp 1200w" sizes="(max-width: 860px) 100vw, 680px" width="1200" height="633" alt="AVD Glitter Jewels homepage" loading="lazy" decoding="async" />
             </a>
-          </li>
-          <li class="work-row reveal">
-            <a href="https://travelrayz.com/" target="_blank" rel="noopener" data-preview="/assets/img/travelrayz-sm.webp" data-host="travelrayz.com">
-              <span class="w-idx">02</span>
-              <span class="w-name">Travelrayz</span>
-              <span class="w-info">
-                <span class="w-meta">Travel · HTML · CSS · JS</span>
-                <span class="w-desc">Treks, yatras and group tours with trip-type filters, a live featured-trips calendar and a gallery — trip data comes from Google Sheets, so the team updates it without code.</span>
-                <span class="w-stack"><em>JavaScript</em><em>CSS</em><em>Google Sheets</em><em>Vercel</em></span>
-              </span>
-              <span class="w-arrow" aria-hidden="true">↗</span>
-              <img class="w-thumb" src="/assets/img/travelrayz-sm.webp" width="600" height="317" alt="Travelrayz website" loading="lazy" decoding="async" />
+            <div class="project-body">
+              <div class="project-meta"><span class="idx">01</span><span class="tag">B2B · Jewellery</span><span class="tech">Next.js</span></div>
+              <h3>AVD Glitter Jewels</h3>
+              <p>Corporate website for a Mumbai diamond jewellery manufacturer serving retailers in India, Dubai and the USA — manufacturing, design &amp; CAD, collections and leadership, with a business enquiry flow, WhatsApp contact and a link into the trade portal.</p>
+              <ul class="stack"><li>Next.js</li><li>React</li><li>Swiper</li><li>Vercel</li></ul>
+              <a class="link" href="https://avdglitterjewels.com/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--accent:#f59e42">
+            <a class="shot" href="https://travelrayz.com/" target="_blank" rel="noopener" style="--ph:#737b8b" aria-label="Open the Travelrayz website">
+              <span class="chrome"><i></i><i></i><i></i><em>travelrayz.com</em></span>
+              <img src="/assets/img/travelrayz.webp" srcset="/assets/img/travelrayz-sm.webp 600w, /assets/img/travelrayz.webp 1200w" sizes="(max-width: 860px) 100vw, 560px" width="1200" height="633" alt="Travelrayz homepage" loading="lazy" decoding="async" />
             </a>
-          </li>
-          <li class="work-row reveal">
-            <a href="https://gangavatitiles.co.in/" target="_blank" rel="noopener" data-preview="/assets/img/gangavati-sm.webp" data-host="gangavatitiles.co.in">
-              <span class="w-idx">03</span>
-              <span class="w-name">Gangavati Tiles</span>
-              <span class="w-info">
-                <span class="w-meta">Retail · Showroom · HTML · CSS · JS</span>
-                <span class="w-desc">Showroom website with 49 collection catalogues, an inspiration gallery filterable by space, light/dark theming, Google reviews and WhatsApp enquiries.</span>
-                <span class="w-stack"><em>JavaScript</em><em>CSS</em><em>Theming</em><em>Vercel</em></span>
-              </span>
-              <span class="w-arrow" aria-hidden="true">↗</span>
-              <img class="w-thumb" src="/assets/img/gangavati-sm.webp" width="600" height="317" alt="Gangavati Tiles website" loading="lazy" decoding="async" />
+            <div class="project-body">
+              <div class="project-meta"><span class="idx">02</span><span class="tag">Travel</span><span class="tech">HTML · CSS · JS</span></div>
+              <h3>Travelrayz</h3>
+              <p>Website for a Mumbai trip operator running treks, spiritual yatras, weekend camps and group tours. Trip-type filters, a live featured-trips calendar and a gallery, with trip data pulled from Google Sheets so the team updates trips without code.</p>
+              <ul class="stack"><li>JavaScript</li><li>CSS</li><li>Google Sheets</li><li>Vercel</li></ul>
+              <a class="link" href="https://travelrayz.com/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--accent:#c9a27e">
+            <a class="shot" href="https://gangavatitiles.co.in/" target="_blank" rel="noopener" style="--ph:#4f5c65" aria-label="Open the Gangavati Tiles website">
+              <span class="chrome"><i></i><i></i><i></i><em>gangavatitiles.co.in</em></span>
+              <img src="/assets/img/gangavati.webp" srcset="/assets/img/gangavati-sm.webp 600w, /assets/img/gangavati.webp 1200w" sizes="(max-width: 860px) 100vw, 560px" width="1200" height="633" alt="Gangavati Tiles homepage" loading="lazy" decoding="async" />
             </a>
-          </li>
-          <li class="work-row reveal">
-            <a href="https://devangioutdoor.com/" target="_blank" rel="noopener" data-preview="/assets/img/devangi-sm.webp" data-host="devangioutdoor.com">
-              <span class="w-idx">04</span>
-              <span class="w-name">Devangi Outdoor</span>
-              <span class="w-info">
-                <span class="w-meta">Advertising · OOH · HTML · CSS · JS</span>
-                <span class="w-desc">Out-of-home advertising firm offering railway, hoarding and digital LED media — hero video, DOOH and awards carousels, animated statistics and modular content.</span>
-                <span class="w-stack"><em>JavaScript</em><em>CSS</em><em>Video</em></span>
-              </span>
-              <span class="w-arrow" aria-hidden="true">↗</span>
-              <img class="w-thumb" src="/assets/img/devangi-sm.webp" width="600" height="317" alt="Devangi Outdoor website" loading="lazy" decoding="async" />
+            <div class="project-body">
+              <div class="project-meta"><span class="idx">03</span><span class="tag">Retail · Showroom</span><span class="tech">HTML · CSS · JS</span></div>
+              <h3>Gangavati Tiles</h3>
+              <p>Showroom website for a tile retailer in Mira Road with 49 collection catalogues and an inspiration gallery filterable by space. Light/dark theming, Google reviews, WhatsApp enquiries and a plan-your-visit section.</p>
+              <ul class="stack"><li>JavaScript</li><li>CSS</li><li>Theming</li><li>Vercel</li></ul>
+              <a class="link" href="https://gangavatitiles.co.in/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--accent:#e0503c">
+            <a class="shot" href="https://devangioutdoor.com/" target="_blank" rel="noopener" style="--ph:#373030" aria-label="Open the Devangi Outdoor website">
+              <span class="chrome"><i></i><i></i><i></i><em>devangioutdoor.com</em></span>
+              <img src="/assets/img/devangi.webp" srcset="/assets/img/devangi-sm.webp 600w, /assets/img/devangi.webp 1200w" sizes="(max-width: 860px) 100vw, 560px" width="1200" height="633" alt="Devangi Outdoor locations page" loading="lazy" decoding="async" />
             </a>
-          </li>
-        </ol>
+            <div class="project-body">
+              <div class="project-meta"><span class="idx">04</span><span class="tag">Advertising · OOH</span><span class="tech">HTML · CSS · JS</span></div>
+              <h3>Devangi Outdoor Advertising</h3>
+              <p>Website for an out-of-home advertising firm offering railway, hoarding and digital LED media. Hero video, carousels for DOOH innovations and awards, animated statistics, and content kept in modular data files.</p>
+              <ul class="stack"><li>JavaScript</li><li>CSS</li><li>Video</li></ul>
+              <a class="link" href="https://devangioutdoor.com/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
 
         <header class="section-head sub-head reveal">
           <p class="kicker">Product work at Freestone Infotech</p>
@@ -257,7 +266,7 @@
     <section class="section" id="services">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">( 03 / Services )</p>
+          <p class="kicker">03 — Services</p>
           <h2>What I can <span class="hl">build for you.</span></h2>
         </header>
         <div class="services">
@@ -295,7 +304,7 @@
     <section class="section" id="experience">
       <div class="wrap two-col">
         <header class="section-head sticky reveal">
-          <p class="kicker">( 04 / Experience )</p>
+          <p class="kicker">04 — Experience</p>
           <h2>Where I've <span class="hl">worked.</span></h2>
           <p class="muted">Five years at a product company, plus freelance builds for businesses around Mumbai.</p>
         </header>
@@ -341,15 +350,31 @@
     <section class="section" id="skills">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker">( 05 / Skills )</p>
+          <p class="kicker">05 — Skills</p>
           <h2>The <span class="hl">toolkit.</span></h2>
         </header>
-        <ol class="skill-rows">
-          <li class="skill-row reveal"><span class="sr-num">01</span><div class="sr-title"><h3>Core</h3><p>The foundations, written by hand.</p></div><ul class="chips"><li>JavaScript (ES6+)</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>SCSS</li></ul></li>
-          <li class="skill-row reveal"><span class="sr-num">02</span><div class="sr-title"><h3>Frameworks &amp; libraries</h3><p>For apps, dashboards and sites.</p></div><ul class="chips"><li>React</li><li>Next.js</li><li>MUI</li><li>Bootstrap</li><li>ECharts</li><li>TanStack Table</li></ul></li>
-          <li class="skill-row reveal"><span class="sr-num">03</span><div class="sr-title"><h3>Craft</h3><p>What makes a build feel finished.</p></div><ul class="chips"><li>Figma to code</li><li>Responsive design</li><li>Design systems</li><li>Performance</li><li>Accessibility</li></ul></li>
-          <li class="skill-row reveal"><span class="sr-num">04</span><div class="sr-title"><h3>Tools &amp; data</h3><p>Day-to-day workflow.</p></div><ul class="chips"><li>Git &amp; GitHub</li><li>Vercel</li><li>SQL</li><li>PostgreSQL</li><li>Asana</li><li>Claude</li><li>Cursor</li></ul></li>
-        </ol>
+        <div class="skills">
+          <div class="skill-card reveal">
+            <span class="skill-icon" aria-hidden="true">{ }</span>
+            <h3>Core</h3>
+            <ul class="chips"><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li><li>SCSS</li><li>TypeScript</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Frameworks &amp; libraries</h3>
+            <ul class="chips"><li>React</li><li>Next.js</li><li>MUI</li><li>Bootstrap</li><li>ECharts</li><li>TanStack Table</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-icon" aria-hidden="true">◐</span>
+            <h3>Craft</h3>
+            <ul class="chips"><li>Figma to code</li><li>Responsive design</li><li>Design systems</li><li>Performance</li><li>Accessibility</li></ul>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-icon" aria-hidden="true">⌘</span>
+            <h3>Tools &amp; data</h3>
+            <ul class="chips"><li>Git &amp; GitHub</li><li>Vercel</li><li>SQL</li><li>PostgreSQL</li><li>Asana</li><li>Claude</li><li>Cursor</li></ul>
+          </div>
+        </div>
 
         <div class="certs reveal">
           <h3>Certifications</h3>
@@ -364,29 +389,17 @@
     <!-- Contact -->
     <section class="section contact" id="contact">
       <div class="wrap">
-        <p class="kicker reveal">( 06 / Contact )</p>
-        <h2 class="big mega">Let's build something <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg> <span class="hl">great.</span></h2>
-        <div class="contact-grid reveal">
-          <div>
-            <p class="c-label">Email</p>
-            <button class="c-email" id="copyEmail" type="button" data-email="jay.h.zalavadia@gmail.com" aria-label="Copy email address jay.h.zalavadia@gmail.com">
+        <div class="contact-card reveal">
+          <p class="kicker">06 — Contact</p>
+          <h2 class="big">Have a project or a role in mind? <span class="hl">Let's talk.</span></h2>
+          <div class="contact-actions">
+            <button class="btn copy-email" id="copyEmail" type="button" data-email="jay.h.zalavadia@gmail.com" aria-label="Copy email address jay.h.zalavadia@gmail.com">
               <span>jay.h.zalavadia@gmail.com</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
             </button>
-          </div>
-          <div>
-            <p class="c-label">Reach me</p>
-            <ul class="c-links">
-              <li><a href="https://www.linkedin.com/in/jayzalavadia/" target="_blank" rel="noopener">LinkedIn <em>jayzalavadia ↗</em></a></li>
-              <li><a href="tel:+919004953770">Phone <em>+91 90049 53770</em></a></li>
-            </ul>
-          </div>
-          <div>
-            <p class="c-label">Elsewhere</p>
-            <ul class="c-links">
-              <li><a href="/Jay-Zalavadia-Resume.pdf" target="_blank" rel="noopener">Resume <em>PDF ↗</em></a></li>
-              <li><a href="https://github.com/apache/ranger" target="_blank" rel="noopener">Open source <em>Apache Ranger ↗</em></a></li>
-            </ul>
+            <a href="https://www.linkedin.com/in/jayzalavadia/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="tel:+919004953770" class="btn btn-ghost">+91 90049 53770</a>
+            <a href="/Jay-Zalavadia-Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Resume ↓</a>
           </div>
         </div>
       </div>
@@ -401,7 +414,6 @@
     </div>
   </footer>
 
-  <div class="work-preview" aria-hidden="true"><span class="chrome"><i></i><i></i><i></i><em></em></span><img alt="" /><span class="wp-tag">View ↗</span></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/js/main.js" defer></script>

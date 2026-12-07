@@ -247,7 +247,12 @@
       root.classList.add("cursor-on");
     }, { passive: true });
     document.addEventListener("pointerleave", () => root.classList.remove("cursor-on"));
-    document.addEventListener("pointerover", (e) => ring.classList.toggle("big", !!e.target.closest("a, button")));
+    document.addEventListener("pointerover", (e) => {
+      const onShot = !!e.target.closest(".project .shot, .product .shot");
+      ring.classList.toggle("view", onShot);
+      ring.classList.toggle("big", !onShot && !!e.target.closest("a, button"));
+    });
+    root.classList.add("cursor-view");
     (function loop() {
       rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
       ring.style.translate = `${rx}px ${ry}px`;
@@ -268,26 +273,13 @@
     });
   }
 
-  // Work list: a screenshot preview follows the cursor
-  const preview = $(".work-preview");
-  if (preview && finePointer) {
-    const pImg = $("img", preview), pHost = $(".chrome em", preview);
-    let px = 0, py = 0, cx = 0, cy = 0, running = false;
-    const follow = () => {
-      cx += (px - cx) * 0.14; cy += (py - cy) * 0.14;
-      preview.style.translate = `${cx + 24}px ${cy - preview.offsetHeight / 2}px`;
-      if (running) requestAnimationFrame(follow);
-    };
-    $$(".work-row a").forEach((a) => {
-      a.addEventListener("pointerenter", (e) => {
-        pImg.src = a.dataset.preview; pHost.textContent = a.dataset.host;
-        if (!running) { cx = px = e.clientX; cy = py = e.clientY; running = true; requestAnimationFrame(follow); }
-        preview.classList.add("on");
-      });
-      a.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; });
-      a.addEventListener("pointerleave", () => preview.classList.remove("on"));
-    });
-    $(".work-list").addEventListener("pointerleave", () => { running = false; });
+  // Hero shots drift gently with the cursor
+  const heroVis = $(".hero-visual");
+  if (heroVis && finePointer) {
+    addEventListener("pointermove", (e) => {
+      heroVis.style.setProperty("--px", ((e.clientX / innerWidth) - 0.5).toFixed(3));
+      heroVis.style.setProperty("--py", ((e.clientY / innerHeight) - 0.5).toFixed(3));
+    }, { passive: true });
   }
 
   // Section headings fade in word by word
