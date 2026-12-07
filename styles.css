@@ -130,6 +130,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .mini h4 { font-size: 1.1rem; margin-bottom: 8px; }
 .mini h4 small { font-size: .72rem; color: var(--brand); font-family: Inter, sans-serif; font-weight: 500; margin-left: 6px; }
 .mini p { color: var(--muted); font-size: .92rem; }
+.mini-link { display: inline-block; margin-top: 12px; font-size: .88rem; color: var(--brand); }
+.mini-link:hover { text-decoration: underline; }
 
 /* Experience */
 .timeline { border-left: 1px solid var(--line); margin-left: 6px; }
